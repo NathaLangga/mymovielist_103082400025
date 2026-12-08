@@ -63,21 +63,18 @@ void main() {
       expect(hitungRataRating(daftarFilm), 7.67);
     });
 
-    test(
-      'menyaring film favorit, mengurutkan descending, dan tidak mengubah list asli',
-      () {
-        final daftarAsli = [
-          _buatFilm(id: '1', judul: 'Film A', genre: 'Action', rating: 7.5),
-          _buatFilm(id: '2', judul: 'Film B', genre: 'Drama', rating: 8.0),
-          _buatFilm(id: '3', judul: 'Film C', genre: 'Sci-Fi', rating: 9.5),
-          _buatFilm(id: '4', judul: 'Film D', genre: 'Horror', rating: 8.8),
-        ];
+    test('menyaring film favorit, mengurutkan descending, dan tidak mengubah list asli', () {
+      final daftarAsli = [
+        _buatFilm(id: '1', judul: 'Film A', genre: 'Action', rating: 7.5),
+        _buatFilm(id: '2', judul: 'Film B', genre: 'Drama', rating: 8.0),
+        _buatFilm(id: '3', judul: 'Film C', genre: 'Sci-Fi', rating: 9.5),
+        _buatFilm(id: '4', judul: 'Film D', genre: 'Horror', rating: 8.8),
+      ];
 
-        final favorit = filterFavorit(daftarAsli, 8.0);
+      final favorit = filterFavorit(daftarAsli, 8.0);
 
-        expect(favorit.map((f) => f.id).toList(), ['3', '4', '2']);
-        expect(daftarAsli.map((f) => f.id).toList(), ['1', '2', '3', '4']);
-      },
-    );
+      expect(favorit.map((f) => f.id).toList(), ['3', '4', '2']);
+      expect(daftarAsli.map((f) => f.id).toList(), ['1', '2', '3', '4']);
+    });
   });
 }
