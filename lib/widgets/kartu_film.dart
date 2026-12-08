@@ -9,12 +9,16 @@ import '../models/film.dart';
 class KartuFilm extends StatelessWidget {
   final Film film;
   final VoidCallback? onTap;
+  final VoidCallback? onLongPress;
+  final VoidCallback? onDoubleTap;
   final bool isListTile;
 
   const KartuFilm({
     super.key,
     required this.film,
     this.onTap,
+    this.onLongPress,
+    this.onDoubleTap,
     this.isListTile = false,
   });
 
@@ -34,6 +38,8 @@ class KartuFilm extends StatelessWidget {
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onTap,
+          onLongPress: onLongPress,
+          onDoubleTap: onDoubleTap,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -89,6 +95,8 @@ class KartuFilm extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
+        onLongPress: onLongPress,
+        onDoubleTap: onDoubleTap,
         child: Padding(
           padding: const EdgeInsets.all(12),
           child: Row(

@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 
 import '../controllers/film_controller.dart';
 import '../widgets/kartu_film.dart';
+import 'film_detail_page.dart';
 
 class BerandaPage extends StatelessWidget {
   const BerandaPage({super.key});
@@ -160,7 +161,12 @@ class BerandaPage extends StatelessWidget {
                   separatorBuilder: (context, index) =>
                       const SizedBox(width: 12),
                   itemBuilder: (context, index) {
-                    return KartuFilm(film: daftarTerbaru[index]);
+                    final film = daftarTerbaru[index];
+                    return KartuFilm(
+                      film: film,
+                      onTap: () =>
+                          Get.to(() => FilmDetailPage(filmId: film.id)),
+                    );
                   },
                 ),
               );

@@ -7,6 +7,8 @@ import '../controllers/film_controller.dart';
 import '../models/film.dart';
 import '../widgets/chip_filter.dart';
 import '../widgets/kartu_film.dart';
+import 'film_detail_page.dart';
+import 'film_edit_page.dart';
 
 class FilmListPage extends StatelessWidget {
   const FilmListPage({super.key});
@@ -25,6 +27,38 @@ class FilmListPage extends StatelessWidget {
           Get.dialog(const _DialogTambahFilm(), barrierDismissible: false);
         },
         child: const Text('TAMBAH'),
+      ),
+    );
+  }
+
+  void _konfirmasiHapusFilm(Film film) {
+    final controller = Get.find<FilmController>();
+    Get.dialog(
+      AlertDialog(
+        title: const Text('Hapus Film'),
+        content: Text('Hapus film ${film.judul}?'),
+        actions: [
+          TextButton(onPressed: () => Get.back(), child: const Text('BATAL')),
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: Colors.red.shade600,
+              foregroundColor: Colors.white,
+            ),
+            onPressed: () {
+              controller.hapusFilm(film.id);
+              Get.back();
+              Get.snackbar(
+                'Film Dihapus',
+                'Film "${film.judul}" berhasil dihapus.',
+                snackPosition: SnackPosition.BOTTOM,
+                backgroundColor: Colors.deepOrange.shade600,
+                colorText: Colors.white,
+                margin: const EdgeInsets.all(16),
+              );
+            },
+            child: const Text('HAPUS'),
+          ),
+        ],
       ),
     );
   }
@@ -61,9 +95,13 @@ class FilmListPage extends StatelessWidget {
                 separatorBuilder: (context, index) =>
                     const SizedBox(height: 12),
                 itemBuilder: (context, index) {
+                  final film = daftarTerfilter[index];
                   return KartuFilm(
-                    film: daftarTerfilter[index],
+                    film: film,
                     isListTile: true,
+                    onTap: () => Get.to(() => FilmDetailPage(filmId: film.id)),
+                    onLongPress: () => Get.to(() => FilmEditPage(film: film)),
+                    onDoubleTap: () => _konfirmasiHapusFilm(film),
                   );
                 },
               );
@@ -219,7 +257,7 @@ class _DialogTambahFilmState extends State<_DialogTambahFilm> {
     Get.back();
 
     Get.snackbar(
-      'Berhasil',
+      'Film Ditambahkan',
       'Film "${filmBaru.judul}" berhasil ditambahkan.',
       snackPosition: SnackPosition.BOTTOM,
       backgroundColor: Colors.green.shade600,
