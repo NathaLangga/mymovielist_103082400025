@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../controllers/film_controller.dart';
+import 'kamera_page.dart';
 
 class FilmDetailPage extends StatelessWidget {
   final String filmId;
@@ -141,7 +142,7 @@ class FilmDetailPage extends StatelessWidget {
         final warnaChip = _warnaGenre(film.genre, colorScheme);
 
         return SingleChildScrollView(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 88),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -257,6 +258,11 @@ class FilmDetailPage extends StatelessWidget {
           ),
         );
       }),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () => Get.to(() => KameraFilmPage(filmId: filmId)),
+        tooltip: 'Ambil Poster',
+        child: const Icon(Icons.camera_alt_rounded),
+      ),
     );
   }
 }
